@@ -1,141 +1,129 @@
-# PulseWatch
+# PulseWatch – Website & API Monitoring Platform
 
-PulseWatch is a full-stack website and API monitoring platform for tracking endpoint availability, response time, outages, recoveries, and incident history.
+**PulseWatch** is a full-stack website and API monitoring platform designed to track endpoint availability, response times, service outages, recoveries, and incident history.
 
-It automatically checks configured endpoints, records monitoring results, detects failures and recoveries, creates and resolves incidents, and sends in-app and email notifications when service status changes.
+The platform automatically monitors configured HTTP/HTTPS endpoints, records monitoring results, detects service failures and recoveries, manages incidents, and sends real-time in-app and email notifications when service status changes.
 
-## Demo
+## Key Features
 
-🎥 **Video Demo:** [Watch the PulseWatch Demo](https://www.youtube.com/watch?v=FQ9YzMvwMoA&t=19s)
+### 1. Website & API Monitoring
+- Create, configure, and manage HTTP/HTTPS monitors.
+- Customize monitoring intervals and request timeouts.
+- Manually trigger monitoring checks.
+- Pause and resume monitoring.
+- Automated background monitoring.
+- Track endpoint availability and service health.
 
-## Features
+### 2. Monitoring Engine
+- Records HTTP response status codes.
+- Measures endpoint response times.
+- Maintains complete monitoring check history.
+- Detects UP and DOWN state transitions.
+- Implements retry logic before declaring an outage.
 
-### Website & API Monitoring
-- Create and manage HTTP/HTTPS monitors
-- Configure monitoring interval and request timeout
-- Manually trigger monitor checks
-- Pause and resume monitoring
-- Automatic background monitoring
-
-### Monitoring Engine
-- Records HTTP status codes
-- Measures response time
-- Stores check history
-- Detects UP and DOWN state transitions
-- Retries temporary failures before declaring an outage
-
-Retryable failures include:
+**Retryable failures include:**
 - Network errors
-- DNS failures
+- DNS resolution failures
 - Request timeouts
 - HTTP 408 responses
 - HTTP 429 responses
 - HTTP 5xx responses
 
-### Incident Management
-- Automatically creates incidents when a service goes down
-- Prevents duplicate active incidents
-- Automatically resolves incidents when services recover
-- Calculates incident duration
-- Maintains resolved incident history
+### 3. Incident Management
+- Automatically creates incidents when monitored services go DOWN.
+- Prevents duplicate active incidents.
+- Automatically resolves incidents when services recover.
+- Calculates incident duration and downtime.
+- Maintains historical records of resolved incidents.
 
-### Dashboard & Analytics
-- Overall service health percentage
-- Total monitor count
-- UP and DOWN monitor counts
-- Active incident count
-- Recent monitor status overview
-- Response-time charts
-- Recent uptime statistics
-- Average response time
-- Complete recent check history
+### 4. Dashboard & Analytics
+- Overall service health percentage.
+- Total monitor count.
+- UP and DOWN monitor statistics.
+- Active incident count.
+- Recent monitor status overview.
+- Response-time visualization and charts.
+- Recent uptime statistics.
+- Average response time.
+- Complete recent monitoring history.
 
-### Notifications
-- In-app outage notifications
-- Recovery notifications
-- Email incident alerts
-- User-controlled email notification preferences
+### 5. Notification System
+- In-app outage notifications.
+- Service recovery notifications.
+- Email alerts for incidents.
+- User-controlled email notification preferences.
+- Automated notifications based on service status changes.
 
-### Authentication
-- User registration and login
-- Secure password hashing with bcrypt
-- JWT access tokens
-- Database-backed refresh sessions
-- Refresh-token rotation
-- Protected API routes
-- Persistent login sessions
-- Logout session revocation
+### 6. Authentication & Session Management
+- User registration and login.
+- Secure password hashing using bcrypt.
+- JWT-based access-token authentication.
+- Database-backed refresh-token sessions.
+- Refresh-token rotation.
+- Protected API endpoints.
+- Persistent login sessions.
+- Secure logout with session revocation.
 
-### Security
+## Security – SSRF Protection
 
-PulseWatch includes protection against Server-Side Request Forgery (SSRF).
+PulseWatch implements protection against **Server-Side Request Forgery (SSRF)** to prevent malicious users from using the monitoring engine to access internal network resources.
 
-Monitor targets are validated both when they are stored and when monitoring requests are executed.
+Monitor URLs are validated both during creation and when monitoring requests are executed.
 
-Security measures include:
-- HTTP and HTTPS protocols only
-- Rejection of malformed URLs
-- Blocking localhost targets
-- Blocking private and reserved IP addresses
-- DNS resolution validation
-- Validation of all resolved IP addresses
-- Protection against IPv4-mapped IPv6 addresses
-- Request connection pinning to validated IP addresses
-- Manual redirect handling
-- Redirect destination revalidation
-- Redirect limits
-- Blocking redirects to internal network addresses
-- Rejection of URLs containing credentials
+**Security measures include:**
+- Only HTTP and HTTPS protocols are permitted.
+- Malformed URLs are rejected.
+- Localhost and private network targets are blocked.
+- DNS resolution validation.
+- Validation of all resolved IP addresses.
+- Protection against IPv4-mapped IPv6 addresses.
+- Connection pinning to validated IP addresses.
+- Manual HTTP redirect handling.
+- Redirect destination revalidation.
+- Maximum redirect limits.
+- Blocking redirects to internal network addresses.
+- URLs containing credentials are rejected.
 
-## Tech Stack
+## Technology Stack
 
-### Frontend
-- React
-- Vite
-- React Router
-- Axios
-- Recharts
-- CSS
-
-### Backend
-- Node.js
-- Express.js
-- MongoDB
-- Mongoose
-- JSON Web Tokens
-- bcrypt
-- Nodemailer
-- Undici
-- ipaddr.js
-
-### Testing
-- Jest
-- Supertest
-- MongoDB Memory Server
+| Category | Technologies |
+|---|---|
+| Frontend | React, Vite, React Router |
+| HTTP Client | Axios |
+| Data Visualization | Recharts |
+| Styling | CSS |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| Authentication | JWT, bcrypt |
+| Email Service | Nodemailer |
+| HTTP Networking | Undici |
+| Network Security | ipaddr.js |
+| Testing | Jest, Supertest |
+| Test Database | MongoDB Memory Server |
 
 ## Automated Testing
 
-The PulseWatch backend includes **42 automated tests across 7 test suites**.
+The backend includes **42 automated tests across 7 test suites**, covering critical application functionality and security scenarios.
 
-Tests cover:
-- Authentication and login
-- Signup and password security
-- Access-token protected routes
-- Refresh-token rotation
-- Logout and session revocation
-- Monitor creation and validation
-- Monitor ownership and user isolation
-- URL security validation
-- Monitor lifecycle behavior
-- Incident creation and resolution
-- Duplicate incident prevention
-- Notification generation
-- User email preferences
-- Email alert behavior
-- Paused monitor behavior
-- Missing monitor handling
+**Test coverage includes:**
+- Authentication and login.
+- User registration and password security.
+- Protected API routes.
+- Refresh-token rotation.
+- Logout and session revocation.
+- Monitor creation and validation.
+- Monitor ownership and user isolation.
+- URL and DNS security validation.
+- Monitor lifecycle management.
+- Incident creation and resolution.
+- Duplicate incident prevention.
+- Notification generation.
+- Email notification preferences.
+- Email alert behavior.
+- Paused monitor handling.
+- Missing monitor scenarios.
 
-Run the backend test suite with:
+Run the backend test suite:
 
 ```bash
 npm test
@@ -145,6 +133,7 @@ npm test
 
 ```text
 pulsewatch/
+│
 ├── backend/
 │   └── src/
 │       ├── config/
@@ -176,61 +165,83 @@ pulsewatch/
         └── shared/
 ```
 
-## How Monitoring Works
+## How PulseWatch Works
 
-A monitoring cycle follows this general flow:
+The monitoring engine follows an automated workflow:
 
 ```text
-Monitor
-   ↓
+Configured Monitor
+        |
+        v
 Scheduler / Manual Check
-   ↓
+        |
+        v
 URL & DNS Security Validation
-   ↓
-HTTP Request
-   ↓
+        |
+        v
+HTTP Request Execution
+        |
+        v
 Retry Logic
-   ↓
-Store Check Result
-   ↓
-Detect State Transition
-   ↓
-Incident Handling
-   ↓
-Notification / Email Alert
+        |
+        v
+Store Monitoring Result
+        |
+        v
+Detect Service State Transition
+        |
+        v
+Incident Management
+        |
+        v
+Notifications & Email Alerts
 ```
 
-If a service changes from UP to DOWN:
+### Outage Detection
+
+When a monitored service transitions from UP to DOWN:
 
 ```text
 UP → DOWN
-     ↓
+     |
+     v
 Create Incident
-     ↓
-Create Notification
-     ↓
+     |
+     v
+Generate Notification
+     |
+     v
 Send Email Alert
 ```
 
-Repeated failed checks do not create duplicate incidents.
+Repeated failed checks do not create duplicate active incidents.
 
-When the service recovers:
+### Service Recovery
+
+When a previously unavailable service becomes operational:
 
 ```text
 DOWN → UP
-       ↓
-Resolve Incident
-       ↓
+       |
+       v
+Resolve Active Incident
+       |
+       v
 Calculate Downtime
-       ↓
-Create Recovery Notification
-       ↓
+       |
+       v
+Generate Recovery Notification
+       |
+       v
 Send Recovery Email
 ```
 
-## Running the Project Locally
+## Getting Started
 
 ### Prerequisites
+
+Make sure you have the following installed:
+
 - Node.js
 - npm
 - MongoDB
@@ -238,38 +249,42 @@ Send Recovery Email
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd pulsewatch
+git clone https://github.com/shivamMahajan0/PulseWatch.git
+
+cd PulseWatch
 ```
 
 ### 2. Backend Setup
 
 ```bash
 cd backend
+
 npm install
 ```
 
-Create a `.env` file using your environment configuration.
+Create a `.env` file inside the backend directory.
 
-Example:
+**Environment Configuration:**
 
 ```env
 PORT=5000
 MONGODB_URI=your_mongodb_connection_string
 JWT_ACCESS_SECRET=your_access_token_secret
+
 EMAIL=your_email
 EMAIL_PASSWORD=your_email_app_password
+
 SENDER_EMAIL=your_sender_email
 SENDER_NAME=PulseWatch
 ```
 
-Start the backend:
+Start the backend development server:
 
 ```bash
 npm run dev
 ```
 
-The API will run locally on:
+Backend API:
 
 ```text
 http://localhost:5000
@@ -281,28 +296,23 @@ Open another terminal:
 
 ```bash
 cd frontend
+
 npm install
 ```
 
-Create:
-
-```text
-frontend/.env
-```
-
-Example:
+Create a `.env` file inside the frontend directory.
 
 ```env
 VITE_API_URL=http://localhost:5000/api
 ```
 
-Start the frontend:
+Start the frontend development server:
 
 ```bash
 npm run dev
 ```
 
-The frontend will normally run on:
+Frontend application:
 
 ```text
 http://localhost:5173
@@ -310,80 +320,67 @@ http://localhost:5173
 
 ## Production Build
 
-Create a production frontend build with:
+Build the frontend for production:
 
 ```bash
 npm run build
 ```
 
-Preview the production build locally with:
+Preview the production build locally:
 
 ```bash
 npm run preview
 ```
 
-## Screenshots
+## Application Screenshots
 
 ### Dashboard
-
-![PulseWatch Dashboard](screenshots/Dashboard.png)
-![PulseWatch Dashboard](screenshots/Dashboard-down.png)
+*Service health overview, monitor statistics, and response-time analytics.*
 
 ### Monitor Management
-
-![PulseWatch Monitor Management](screenshots/Monitor.png)
+*Create, configure, pause, resume, and manage website and API monitors.*
 
 ### Monitor Details & Analytics
-
-![PulseWatch Monitor Details](screenshots/Monitor-details.png)
-![PulseWatch Monitor Details](screenshots/Response-Time-Graph.png)
-![PulseWatch Monitor Details](screenshots/Check-History.png)
+*Inspect monitoring history, response times, and endpoint availability.*
 
 ### Incident Management
-
-![PulseWatch Incident Management](screenshots/Active-Incidents.png)
-![PulseWatch Incident Management](screenshots/Incidents-Resolved.png)
+*Track active incidents, resolved incidents, and service downtime.*
 
 ### Notifications
-
-![PulseWatch Notifications](screenshots/Notifications.png)
+*View outage and recovery notifications.*
 
 ### Settings
-
-![PulseWatch Settings](screenshots/Settings.png)
+*Manage account settings and notification preferences.*
 
 ## What I Learned
 
-Building PulseWatch gave me practical experience with:
-- Full-stack application architecture
-- REST API design
-- React state management
-- Authentication and session management
-- JWT access and refresh tokens
-- Background task scheduling
-- HTTP request handling
-- Retry strategies
-- State-transition logic
-- Incident lifecycle management
-- Email notification systems
-- MongoDB data modeling
-- SSRF protection
-- DNS and redirect security
-- Integration testing
-- API testing
-- Responsive UI design
-- Production build preparation
+Building PulseWatch helped me gain practical experience in:
+
+- Full-stack application architecture.
+- REST API development and integration.
+- React application development and state management.
+- Authentication and session management.
+- JWT access and refresh-token mechanisms.
+- Background task scheduling.
+- HTTP request handling and retry strategies.
+- DNS resolution and network security.
+- SSRF prevention techniques.
+- Service health monitoring.
+- Incident lifecycle management.
+- Automated email notification systems.
+- MongoDB data modeling.
+- Integration and API testing.
+- Responsive frontend development.
+- Production build preparation.
 
 ## Author
 
-**Abdul Rafay Siddiqui**
+**Mahajan Shivam**
 
-Software Engineering Graduate / Full-Stack Developer
+Full-Stack Developer | MERN Stack | AI & Backend Development
 
-GitHub: [https://github.com/AbdulRafay77]
-
-LinkedIn: [https://www.linkedin.com/in/abdulrafayse/]
+- **GitHub:** [shivamMahajan0](https://github.com/shivamMahajan0)
 
 ## License
 
-This project is intended primarily as a portfolio and learning project.
+This project is primarily intended for portfolio, educational, and learning purposes.This project is intended primarily as a portfolio and learning project.
